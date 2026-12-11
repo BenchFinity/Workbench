@@ -1,0 +1,27 @@
+name: build
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/node.yaml@v1
+    with:
+      node-version: '22'
+      commands: |
+        npm run lint
+        npm run format:check
+        npm run typecheck
+        npm run test
+        npm run build
+        npm audit --audit-level=high
+
+  container:
+    needs: [validate]
+    uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/container.yaml@v1
+    secrets: inherit
+    with:
+      prebuild: 'true'
+      images: |
+        workbench|Dockerfile|.
+      gitops-file: tenants/benchfinity/workbench/kustomization.yaml
+      scan: block
