@@ -4,6 +4,7 @@ import type { DownloadInfo } from "../export/download";
 import type { ExportFormat } from "../export/createExportBlob";
 import type { PlateInput, PlateLayout } from "../geometry/types";
 import { CUSTOM_PRINTER_ID, type PrinterGroup } from "../printers";
+import { CloudHeaderAction, CloudSyncSection, type CloudSyncProps } from "./CloudSyncSection";
 import { NumberField, TextField, UnitSegment } from "./FormControls";
 
 export type PlateControlsProps = {
@@ -19,6 +20,7 @@ export type PlateControlsProps = {
   modelCount: number;
   downloadInfo: DownloadInfo | null;
   status: string | null;
+  cloudSync?: CloudSyncProps;
   onInputChange: (patch: Partial<PlateInput>) => void;
   onPrinterChange: (printerId: string) => void;
   onExplodedChange: (exploded: boolean) => void;
@@ -40,6 +42,7 @@ export function PlateControls({
   modelCount,
   downloadInfo,
   status,
+  cloudSync,
   onInputChange,
   onPrinterChange,
   onExplodedChange,
@@ -55,6 +58,14 @@ export function PlateControls({
           <h1>Benchfinity</h1>
         </div>
         <div className="header-actions">
+          {cloudSync && (
+            <CloudHeaderAction
+              user={cloudSync.user}
+              busy={cloudSync.busy}
+              onSignIn={cloudSync.onSignIn}
+              onSignOut={cloudSync.onSignOut}
+            />
+          )}
           <button className="icon-button" type="button" onClick={onOpenSettings} aria-label="Open settings">
             <Settings size={17} />
           </button>
@@ -63,6 +74,22 @@ export function PlateControls({
           </button>
         </div>
       </div>
+
+      {cloudSync && (
+        <CloudSyncSection
+          user={cloudSync.user}
+          workspace={cloudSync.workspace}
+          selectedContainerTypeId={cloudSync.selectedContainerTypeId}
+          busy={cloudSync.busy}
+          canSave={cloudSync.canSave}
+          message={cloudSync.message}
+          error={cloudSync.error}
+          onRefresh={cloudSync.onRefresh}
+          onSelectContainerType={cloudSync.onSelectContainerType}
+          onSave={cloudSync.onSave}
+          onSaveAsNew={cloudSync.onSaveAsNew}
+        />
+      )}
 
       <fieldset>
         <legend>Project</legend>

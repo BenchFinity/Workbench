@@ -333,6 +333,73 @@ legend {
   width: 100%;
 }
 
+.cloud-auth-button {
+  min-height: 38px;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.cloud-sync-panel {
+  padding: 12px;
+  border: 1px solid #d4e3dc;
+  border-radius: 8px;
+  background: #f4faf7;
+  gap: 10px;
+}
+
+.cloud-sync-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cloud-sync-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #166d5a;
+  white-space: nowrap;
+}
+
+.cloud-user-chip {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 650;
+  color: #4f6158;
+  text-align: right;
+}
+
+.cloud-mini-button {
+  width: 30px;
+  height: 30px;
+}
+
+.cloud-action-button {
+  min-height: 36px;
+  gap: 6px;
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.cloud-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #7c2522;
+  background: #fdebea;
+  border: 1px solid #f2bbb7;
+}
+
 .download-link {
   min-height: 46px;
   gap: 10px;
