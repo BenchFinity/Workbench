@@ -1,14 +1,14 @@
 # glibc Node toolchain (Chainguard node:latest-dev: npm + shell, glibc, nonroot
 # uid 65532). Matches ADR 0001; replaces node:22-alpine (musl). Provides Node >=22
 # (currently 26.x) per package.json engines. Digest-pinned; refresh via Dependabot.
-FROM cgr.dev/chainguard/node:latest-dev@sha256:d8d07c3a2f262b5fd411f326c4e00addc63a0a347ad2fcb51cac85ba975600de AS deps
+FROM cgr.dev/chainguard/node:latest-dev@sha256:4a86eebb79a071cb547e36428e392f48e0e71b20c0f75ec9aefb6649d87ae271 AS deps
 # /app is the image's default WORKDIR and is owned/writable by the nonroot user.
 WORKDIR /app
 
 COPY package.json package-lock.json ./
 RUN npm ci
 
-FROM cgr.dev/chainguard/node:latest-dev@sha256:d8d07c3a2f262b5fd411f326c4e00addc63a0a347ad2fcb51cac85ba975600de AS builder
+FROM cgr.dev/chainguard/node:latest-dev@sha256:4a86eebb79a071cb547e36428e392f48e0e71b20c0f75ec9aefb6649d87ae271 AS builder
 WORKDIR /app
 
 # --chown so the nonroot build user can write into node_modules (tsc emits
@@ -22,7 +22,7 @@ RUN npm run build
 # manager, daily-rebuilt with near-zero CVEs. See docs/adr/0001-distroless-base-images.md.
 # Digest-pinned for reproducibility; refresh via Dependabot/Renovate or manually
 # (docker buildx imagetools inspect cgr.dev/chainguard/nginx:latest).
-FROM cgr.dev/chainguard/nginx:latest@sha256:0116459d97c4e1556bd987c32075802d49d4b64b90e4f4f0acf9c438fe20953f
+FROM cgr.dev/chainguard/nginx:latest@sha256:97b5c79c72a8c954fae7fd2b02579cd6717d6a0e26550a7fa623cc0127c87d39
 
 # Chainguard nginx mirrors the stock layout: nginx.conf includes
 # /etc/nginx/conf.d/*.conf, listens on 8080, and serves /usr/share/nginx/html.
